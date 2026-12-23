@@ -35,15 +35,18 @@ public class MillFoodItemMixin extends Item {
         //if(self.drink){ //this is private
         if(self.getUseAnimation(stack) == UseAnim.DRINK){
             if(CleConfig.DRINK_GIVES_BOTTLE.getAsBoolean()){
-                Player player = (Player)entity;
-                player.addItem(Items.GLASS_BOTTLE.getDefaultInstance());
+                // Non-player entities such as maids can finish Millénaire foods too, but they have no inventory to receive the returned container
+                if(entity instanceof Player player){
+                    player.addItem(Items.GLASS_BOTTLE.getDefaultInstance());
+                }
             }
         }
         if(self == ModItems.CHICKENCURRY.get() || self == ModItems.VEGCURRY.get() ||
                 self == ModItems.INUIT_POTATO_STEW.get() || self == ModItems.INUIT_MEATY_STEW.get() || self == ModItems.INUIT_BEAR_STEW.get()
                 || self == ModItems.UDON.get() || self == ModItems.TRIPES.get()){
-            Player player = (Player)entity;
-            player.addItem(Items.BOWL.getDefaultInstance());
+            if(entity instanceof Player player){
+                player.addItem(Items.BOWL.getDefaultInstance());
+            }
         }
     }
 
@@ -52,8 +55,9 @@ public class MillFoodItemMixin extends Item {
         MillFoodItem self = (MillFoodItem) (Object) this;
         if(CleConfig.FOOD_GIVES_BOWL.getAsBoolean()){
             if(self == ModItems.YOGURT.value()){
-                Player player = (Player)entity;
-                player.addItem(Items.BOWL.getDefaultInstance());
+                if(entity instanceof Player player){
+                    player.addItem(Items.BOWL.getDefaultInstance());
+                }
             }
         }
     }

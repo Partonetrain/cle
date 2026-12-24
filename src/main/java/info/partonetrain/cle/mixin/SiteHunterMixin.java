@@ -1,6 +1,13 @@
 package info.partonetrain.cle.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import info.partonetrain.cle.Cle;
+import info.partonetrain.cle.CleUtils;
+import info.partonetrain.cle.config.CleConfig;
 import info.partonetrain.cle.config.SlightlyLessJankEarlyConfigReader;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import org.millenaire.world.SiteHunter;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,5 +34,31 @@ public class SiteHunterMixin {
             return SlightlyLessJankEarlyConfigReader.maxCoreSpread;
         }
         return fallback;
+    }
+
+    @WrapOperation(method = "hint", at=@At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;sendSystemMessage(Lnet/minecraft/network/chat/Component;)V"))
+    private static void cle$hint(ServerPlayer instance, Component component, Operation<Void> original){
+        if(CleConfig.SITE_CHAT_COOLDOWN.get()){
+            if(CleUtils.playerSiteHunterNotifCooldowns.containsKey(instance.getUUID())){
+                Cle.LOGGER.info("Discarded site hunter notification ");
+            }
+            else{
+                CleUtils.playerSiteHunterNotifCooldowns.put(instance.getUUID(), CleUtils.SITE_COOLDOWN);
+                if(CleConfig.SITE_CHAT_MOVE_TO_HOTBAR.get()){
+                    instance.displayClientMessage(component, true);
+                }
+                else {
+                    original.call(instance, component);
+                }
+            }
+        }
+        else{
+            if(CleConfig.SITE_CHAT_MOVE_TO_HOTBAR.get()){
+                instance.displayClientMessage(component, true);
+            }
+            else {
+                original.call(instance, component);
+            }
+        }
     }
 }

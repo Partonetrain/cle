@@ -36,7 +36,7 @@ public class LearnLanguagesCommand {
                                             count++;
                                         }
 
-                                        context.getSource().sendSystemMessage(Component.literal("Gained controlled villages for " + count + " cultures").withStyle(ChatFormatting.ITALIC));
+                                        context.getSource().sendSystemMessage(Component.literal("Learned languages for " + count + " cultures").withStyle(ChatFormatting.ITALIC));
 
                                         return 1;
                                     }

@@ -304,7 +304,7 @@ public class Cle {
     @SubscribeEvent
     public void onServerTick(ServerTickEvent.Pre event) {
         if(CleConfig.REPUTATIION_CAP_PER_DAY.getAsInt() != -1){
-            CleUtils.tickRepNotifCooldowns();
+            CleUtils.tickCooldowns();
         }
     }
 

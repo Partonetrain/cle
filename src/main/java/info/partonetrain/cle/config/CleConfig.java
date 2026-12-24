@@ -48,6 +48,8 @@ public class CleConfig {
     public static ModConfigSpec.DoubleValue MIN_GENTLE2_VALUE; //SM
     public static ModConfigSpec.DoubleValue MIN_CENTRE_WEIGHTED_VALUE; //SM
     public static ModConfigSpec.DoubleValue MIN_CONNECTED_VALUE; //SM
+    public static ModConfigSpec.BooleanValue SITE_CHAT_COOLDOWN;
+    public static ModConfigSpec.BooleanValue SITE_CHAT_MOVE_TO_HOTBAR;
     //network
     public static ModConfigSpec.BooleanValue DISABLE_VERSION_CHECK;
     //client
@@ -274,6 +276,14 @@ public class CleConfig {
                             .comment("JVM arg \"millenaire.siteConnected\" takes precedence over this option, if present")
                             .comment("<0.6 is less restrictive, >0.6 is more restrictive")
                             .defineInRange("Min Connected", -1D, -1D, 1.0D);
+
+            SITE_CHAT_COOLDOWN = builder.comment("If true, a cooldown will be applied to the SiteHunter hints (i.e. 'You hear distant voices...') so they don't spam your chat")
+                    .comment("This is usually only necessary if you have made the settings above less restrictive, as it tends to find more valid sites in that case")
+                    .comment("But it is enabled by default because it's technically still possible for it to find many sites")
+                    .define("Site Chat Cooldown", true);
+
+            SITE_CHAT_MOVE_TO_HOTBAR = builder.comment("If true, SiteHunter hints will be moved to the above the hotbar instead of a chat message")
+                    .define("Site Chat Move to Hotbar", false);
 
             BUILDER.pop();
 

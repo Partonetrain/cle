@@ -30,22 +30,30 @@ public class CleUtils {
     public static Map<String, Integer> calculatedColorCache = new HashMap<>();
 
     public static Map<UUID, Integer> playerRepNotifCooldowns = new HashMap<>();
-    public static final int REP_COOLDOWN = 500;
+    public static Map<UUID, Integer> playerSiteHunterNotifCooldowns = new HashMap<>();
 
-    public static void tickRepNotifCooldowns(){
-        if(playerRepNotifCooldowns.isEmpty()){
+    public static final int REP_COOLDOWN = 500;
+    public static final int SITE_COOLDOWN = 200;
+
+    public static void tickCooldowns(){
+        tickCooldown(playerRepNotifCooldowns);
+        tickCooldown(playerSiteHunterNotifCooldowns);
+    }
+
+    public static void tickCooldown(Map<UUID, Integer> cooldown){
+        if(cooldown.isEmpty()){
             return;
         }
         List<UUID> removes = new ArrayList<>();
-        for(UUID uuid : playerRepNotifCooldowns.keySet()){
-            int left = playerRepNotifCooldowns.get(uuid) - 1;
+        for(UUID uuid : cooldown.keySet()){
+            int left = cooldown.get(uuid) - 1;
             if(left < 0){
                 removes.add(uuid);
             } else {
-                playerRepNotifCooldowns.put(uuid, left);
+                cooldown.put(uuid, left);
             }
         }
-        removes.forEach((u) -> playerRepNotifCooldowns.remove(u));
+        removes.forEach(cooldown::remove);
     }
 
     public static boolean changeNearbyPlayerReputationFromPlayer(ServerLevel serverLevel, ServerPlayer player, int amount, LinkedHashMap<String, String> langKeysWithPlaceholders) {
